@@ -7,7 +7,6 @@
     --light-gray-color: #F3F3F3;
     --dark-text-color: #333;
     --light-text-color: #555;
-    --placeholder-bg: #ccc;
     --font-family: 'Montserrat', sans-serif;
     --container-width: 1100px;
     --spacing-unit: 1rem;
@@ -32,8 +31,6 @@ img {
     max-width: 100%;
     height: auto;
     display: block;
-    background-color: var(--placeholder-bg); /* Placeholder bg */
-    border: 1px solid #bbb; /* Placeholder border */
 }
 
 a {
@@ -166,8 +163,8 @@ section {
 
 /* --- Hero Section --- */
 .hero {
-    background-color: var(--placeholder-bg);
-    color: var(--dark-text-color);
+    background: url('../assets/img1.jpg') no-repeat center center/cover;
+    color: var(--white-color);
     min-height: 80vh;
     display: flex;
     align-items: center;
@@ -175,7 +172,24 @@ section {
     text-align: center;
     padding: 0 5%;
     margin-top: 70px;
+    position: relative;
 }
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero h1 { font-size: 2.5rem; }
+.hero p { font-size: 1.2rem; }
 
 /* --- About Section --- */
 .about { background-color: var(--light-gray-color); }
@@ -185,8 +199,6 @@ section {
     gap: calc(var(--spacing-unit) * 3);
 }
 .about-image { margin-top: var(--spacing-unit); }
-.about-image img { height: 300px; width: 100%; object-fit: cover; }
-
 
 /* --- Features (Modalidades) --- */
 .features-grid {
